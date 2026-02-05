@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العيادة الطبية - نموذج تفاعلي</title>
+    <!-- استدعاء خط "كايرو" ليكون التصميم عربي وعصري -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات بسيطة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+   <!-- 2. صفحة الاستفسارات (QA) -->
+        <section id="qa" class="page-section">
+            <div class="card">
+                <div class="qa-filter">
+                    <h2><i class="fas fa-question-circle"></i> استفسارات المرضى</h2>
+                    <button onclick="document.getElementById('askForm').style.display='block'" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> طرح سؤال جديد
+                    </button>
+                </div>
+                
+                <!-- نموذج طرح السؤال (يخفي/يظهر) -->
+                <div id="askForm" style="display:none; background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <form onsubmit="submitQuestion(event)">
+                        <div class="form-group">
+                            <label>نص السؤال</label>
+                            <textarea id="qText" class="form-control" rows="3" required placeholder="اكتب استفسارك الطبي هنا..."></textarea>
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="qIncognito" style="width: 20px; height: 20px;">
+                            <label for="qIncognito" style="margin:0; cursor:pointer;">نشر بدون ذكر الاسم (تخفي)</label>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary">نشر السؤال</button>
+                            <button type="button" class="btn btn-outline" onclick="document.getElementById('askForm').style.display='none'">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- قائمة الأسئلة -->
+                <div id="questionsList">
+                    <!-- سيتم ملء هذا القسم بواسطة الجافاسكريبت -->
+                </div>
+            </div>
+        </section>
+
+</body>
+</html>
